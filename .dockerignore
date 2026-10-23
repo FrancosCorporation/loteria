@@ -7,3 +7,6 @@ build
 *.txt.bak
 .env
 npm-debug.log*
+.planning
+test
+output/relatorio-*.json

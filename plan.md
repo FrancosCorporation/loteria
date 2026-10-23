@@ -1,62 +1,37 @@
-# Plan — loteria
+# Plano — loteria
 
-## 1. Visão geral
+## Estado em 23/10/2026
 
-- **Nome:** loteria (coletor/analisador de loterias da Caixa)
-- **Descrição:** utilitário Node 22+ (`lotofacil.js`, CommonJS + node-fetch) que coleta os resultados oficiais das loterias da Caixa e mantém históricos locais `.txt` para análise (lotofácil, megasena, lotomania, dia de sorte). Variantes experimentais preservadas em `archive/`.
-- **Problema que resolve:** automatizar a atualização dos históricos oficiais para estudos de frequência sem scraping HTML frágil — usa a API pública da Caixa com timeout e tolerância a linhas inválidas.
-- **Público-alvo:** uso pessoal/didático; vitrine de tratamento de dados públicos com resiliência.
-- **Estado atual:** todos os itens do `MELHORIAS.md` de 2026-10-11 concluídos; CI (DEVOPS-03) executada nesta sessão.
+O projeto executa análise estatística educacional de quatro históricos oficiais, em Node.js 22+ e CommonJS, sem dependências externas. O entrypoint continua sendo `lotofacil.js`.
 
-## 2. Arquitetura e tecnologias
+## Entregue
 
-- Node ≥ 22, CommonJS, única dependência: `node-fetch` 3.x.
-- `Dockerfile` + `compose.yaml` (imagem reproduzível via `npm ci`, volume bind para os `.txt`).
-- Dados locais: `lotofacil.txt`, `megasena.txt`, `lotomania.txt`, `diadesorte.txt`, `erros_lotofacil.txt`, `output/jogos.txt` — nenhum banco de dados.
-- **Limitações:** dependência da disponibilidade/formato da API pública da Caixa; execução interativa (tty) pelo Compose.
+- [x] Coleta oficial com timeout de 15s, tentativas limitadas e falhas explícitas.
+- [x] Validação específica por modalidade, inclusive 00 da Lotomania, datas e duplicatas.
+- [x] Preenchimento de lacunas, backup e gravação após validar toda a coleta.
+- [x] Distribuição hipergeométrica com contagens combinatórias exatas em BigInt.
+- [x] Avaliação cronológica 60/20/20, sem usar o resultado antes de pontuá-lo.
+- [x] Modelos uniforme e de frequências suavizadas, seleção pela validação e avaliação final.
+- [x] Brier e intervalo aproximado da diferença por concurso, sem confundir métrica com acertos.
+- [x] CLI offline, argumentos para execução não interativa e exportação JSON determinística.
+- [x] Medições de repetição, ausência, coocorrência, paridade, somas e sequências, com frequências por períodos.
+- [x] Opção --detalhes e exportação das medições em padroesHistoricos, versão metodológica 2.
+- [x] 37 testes offline e CI em Node 22/24.
+- [x] Docker não-root com `/app` gravável para exportar; relatórios gerados fora do contexto da imagem, CI em Node 22/24 e smoke offline de exportação.
+- [x] Compose validado e históricos versionados preservados.
 
-## 3. Funcionalidades existentes
+## Resultados e limites
 
-- [x] Coleta oficial com timeout de 15s e diagnóstico de aborto (BUG-01).
-- [x] Tolerância a linhas inválidas + backup antes da primeira escrita (SEC-01).
-- [x] Instalação Docker reproduzível apenas com `npm ci` (DEVOPS-02); `node_modules` fora do índice (DEVOPS-01).
-- [x] Variantes legadas preservadas em `archive/` (IMP-01); README alinhado (DOC-01).
-- [ ] Suíte de testes — TEST-01 pendente por regra vigente.
-- [ ] CI — **implementada nesta sessão** (estática).
+As quatro avaliações não demonstraram vantagem preditiva. Na Lotofácil, uma pequena diferença de Brier é compatível com flutuação; Mega-Sena e Lotomania selecionaram uniforme na validação; Dia de Sorte não superou uniforme no teste. A metodologia não prevê a combinação completa nem busca garantir um percentual de acerto.
 
-## 4. Objetivos futuros
+A base local termina em março/2026 na Lotofácil e novembro/2025 nas outras três modalidades. Atualização com a API é explícita. O Mês de Sorte não consta nos históricos. O intervalo é uma aproximação normal e pode ser afetado por dependência temporal.
 
-- **OBJ-01 (P2, concluído nesta sessão):** DEVOPS-03 — CI estática (sintaxe, npm ci/audit, Compose config, diff).
-- **OBJ-02 (P3):** TEST-01 — testes do parser dos `.txt` e da lógica de merge, com fixture pequena, quando testes forem liberados.
-- **OBJ-03 (P3):** migrar para ESM (`"type": "module"` já é possível em Node 22+) ou declarar CommonJS definitivamente; hoje `node-fetch@3` em CJS exige `import()` dinâmico — revisitar.
-- **OBJ-04 (P3):** agendamento (cron/systemd timer) documentado para atualização periódica dos históricos.
+O build Docker e a exportação JSON dentro da imagem foram validados em 23/10/2026. A avaliação com novos concursos permanece futura; ela deve usar resultados que não tenham participado da seleção da metodologia.
 
-## 5. Melhorias técnicas
+## Continuidade
 
-- **Infraestrutura:** ✅ CI estática criada; Compose validado no pipeline.
-- **Qualidade:** parser dos históricos merece testes de fixture (OBJ-02) — é o ponto mais frágil (dados externos).
-- **Documentação:** manter README com exemplo de execução local e Docker.
+1. Avaliar versões futuras em concursos ainda não usados para escolher a metodologia.
+2. Considerar agendamento somente para atualização de resultados e relatórios educacionais.
+3. Preservar o acervo e as variantes em `archive/`.
 
-## 6. Roadmap
-
-- **Fase 1–3:** concluídas (hardening de 2026-10-11, CI agora).
-- **Fase 4:** TEST-01 (OBJ-02).
-- **Fase 5:** agendamento e/ou publicação de estatísticas calculadas (OBJ-04).
-
-## 7. Backlog priorizado
-
-1. OBJ-02 — testes de fixture do parser (P3).
-2. OBJ-03 — decisão ESM × CJS (P3).
-3. OBJ-04 — agendamento documentado (P3).
-
-## 8. Riscos e pendências
-
-- Formato da API da Caixa pode mudar sem aviso → coleta quebra; mitigação: timeout + diagnóstico já presentes.
-- Arquivos `.txt` versionados crescem com o tempo; avaliar mover históricos para release assets (não decidido).
-
-## 9. Ideias adicionais
-
-- Relatório estático de frequências (`output/`) gerado automaticamente a cada coleta.
-
----
-*(Gerado em 2026-10-14 pelo agente orquestrador)*
+Registro detalhado desta tarefa: `.planning/2026-10-22-analise-estatistica-verificavel/`.

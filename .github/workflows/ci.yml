@@ -1,4 +1,4 @@
-name: Static validation
+name: Validation
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  static:
+  validation:
     name: Node ${{ matrix.node-version }}
     runs-on: ubuntu-24.04
     strategy:
@@ -33,9 +33,23 @@ jobs:
           node --check archive/lotofacil_oldw.js || true
           node --check archive/lotofacil_qwen3.5.js || true
       - run: npm ci
+      - name: Matemática, integridade dos dados e avaliação temporal
+        run: npm test
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Compose config válido
         run: docker compose -f compose.yaml config -q
       - name: Checagem de diff
         run: git diff --check HEAD
+
+  container:
+    name: Imagem Docker
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Construir imagem
+        run: docker build --tag loteria:ci .
+      - name: Validar execução não-root e exportação offline
+        run: |
+          docker run --rm loteria:ci node -e 'if (process.getuid() === 0) process.exit(1)'
+          docker run --rm loteria:ci node lotofacil.js --loteria lotofacil --json /app/relatorio-ci.json

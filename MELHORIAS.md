@@ -1,3 +1,15 @@
+# Atualização de 23/10/2026
+
+Complemento educacional: 37 testes aprovados; medições de repetição, ausência, frequências por períodos, coocorrência, paridade, somas e sequências em `lib/patterns.js`. Relatório com `--detalhes` e versão metodológica 2. Modelos preditivos sem alterações e sem vantagem demonstrada.
+
+Reestruturação estatística concluída: testes reais (TEST-01) e integração à CI, validação por modalidade, correção do 00 da Lotomania, coleta com erros explícitos e preenchimento de lacunas, probabilidades combinatórias exatas, avaliação cronológica e relatórios JSON. O fluxo suportado usa fetch nativo de Node 22, sem dependências externas.
+
+Integração Docker validada na retomada: `/app` é gravável pelo usuário `node`, a imagem constrói e exporta um relatório offline, e a CI repete esse smoke. Relatórios JSON gerados não entram no contexto da imagem.
+
+As anotações abaixo são uma auditoria histórica e seus caminhos, linhas e pendências retratam versões antigas. O estado atual e os comandos suportados estão em `README.md` e `plan.md`.
+
+---
+
 # MELHORIAS — loteria
 
 > **Gerado por análise de código em 2026-10-05** · Stack: Node 20 + node-fetch (coleta API Caixa)

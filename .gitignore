@@ -1,2 +1,4 @@
 node_modules/
 *.txt.bak
+*.txt.*.tmp
+output/relatorio-*.json

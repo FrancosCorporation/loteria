@@ -1,11 +1,13 @@
 {
   "name": "lotofacil",
   "version": "1.0.0",
-  "description": "Coleta e análise local dos resultados oficiais das loterias da Caixa",
+  "description": "Análise estatística educacional e avaliação temporal dos resultados oficiais da Caixa",
   "main": "lotofacil.js",
   "scripts": {
     "start": "node lotofacil.js",
-    "dev": "node --watch lotofacil.js"
+    "dev": "node --watch lotofacil.js",
+    "test": "node --test",
+    "check": "node --check lotofacil.js && node --test"
   },
   "keywords": [],
   "author": "Rodolfo Franco (FrancosCorporation)",
@@ -13,8 +15,5 @@
   "type": "commonjs",
   "engines": {
     "node": ">=22.0.0"
-  },
-  "dependencies": {
-    "node-fetch": "^3.3.2"
   }
 }
