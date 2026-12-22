@@ -1,13 +1,16 @@
 {
   "name": "lotofacil",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Análise estatística educacional e avaliação temporal dos resultados oficiais da Caixa",
   "main": "lotofacil.js",
   "scripts": {
     "start": "node lotofacil.js",
     "dev": "node --watch lotofacil.js",
     "test": "node --test",
-    "check": "node --check lotofacil.js && node --test"
+    "check": "node --check lotofacil.js && node --test",
+    "avaliar": "node scripts/avaliar-estrategias.js",
+    "confirmar": "node scripts/confirmar-campeoes.js",
+    "pix": "node --env-file-if-exists=pix-workflow/.env pix-workflow/server.js"
   },
   "keywords": [],
   "author": "Rodolfo Franco (FrancosCorporation)",

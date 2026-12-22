@@ -1,0 +1,6 @@
+.android-home/
+.gradle/
+.m2-local/
+local.properties
+**/build/
+*.apk

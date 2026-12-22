@@ -20,6 +20,14 @@ O projeto executa análise estatística educacional de quatro históricos oficia
 - [x] Docker não-root com `/app` gravável para exportar; relatórios gerados fora do contexto da imagem, CI em Node 22/24 e smoke offline de exportação.
 - [x] Compose validado e históricos versionados preservados.
 
+## Fluxo Pix sob demanda — retomada em 25/10/2026
+
+- [x] Protótipo local com destinatário fixo, revisão explícita, confirmação humana, limites, prevenção de duplicidade e histórico local.
+- [x] Modo demo sem chamadas financeiras e modo sandbox com token de teste e identificação explícita de resultados não reais.
+- [x] 43 testes offline, incluindo assinatura/idempotência do modo live via provedor simulado; smoke HTTP do demo local.
+- [ ] Sandbox real: tentativa de R$ 1,00 com `X-test-token: true` retornou HTTP 403 sem ID de payout; requer credencial de teste com permissão Payouts.
+- [ ] Produção segue condicionada à elegibilidade e configuração da conta Payouts, credenciais, chave pública registrada e confirmação do titular/instituição. Nenhuma transferência real foi feita.
+
 ## Resultados e limites
 
 As quatro avaliações não demonstraram vantagem preditiva. Na Lotofácil, uma pequena diferença de Brier é compatível com flutuação; Mega-Sena e Lotomania selecionaram uniforme na validação; Dia de Sorte não superou uniforme no teste. A metodologia não prevê a combinação completa nem busca garantir um percentual de acerto.

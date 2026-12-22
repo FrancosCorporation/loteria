@@ -1,0 +1,257 @@
+{
+  "versaoProtocolo": 1,
+  "modalidades": {
+    "megasena": {
+      "modelo": "decaimento_200",
+      "status": "concluido",
+      "primeiroConcursoNovo": 2946,
+      "ultimoConcursoNovo": 3087,
+      "campeao": {
+        "concursos": 142,
+        "mediaAcertos": 0.6056338028169014,
+        "distribuicaoAcertos": [
+          79,
+          42,
+          19,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "uniforme": {
+        "concursos": 142,
+        "mediaAcertos": 0.6901408450704225,
+        "distribuicaoAcertos": [
+          63,
+          61,
+          17,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparacaoAcertos": {
+        "media": -0.08450704225352113,
+        "erroPadrao": 0.09401899938405105,
+        "intervalo95Aproximado": {
+          "inferior": -0.2687842810462612,
+          "superior": 0.09977019653921892
+        },
+        "metodo": "Diferença pareada de acertos (campeão congelado menos uniforme), por concurso; aproximação normal."
+      },
+      "base": {
+        "concursos": 3087,
+        "primeiroConcurso": 1,
+        "ultimoConcurso": 3087,
+        "primeiraData": "11/03/1996",
+        "ultimaData": "17/11/2026",
+        "concursosAusentes": 0,
+        "lacunas": [],
+        "sha256": "47ed5716106329341010cac5870fbc09a35fcb7c161011a2e8e2ada2f234dec8"
+      }
+    },
+    "lotofacil": {
+      "modelo": "markov",
+      "status": "concluido",
+      "primeiroConcursoNovo": 3630,
+      "ultimoConcursoNovo": 3833,
+      "campeao": {
+        "concursos": 204,
+        "mediaAcertos": 9.044117647058824,
+        "distribuicaoAcertos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          18,
+          40,
+          66,
+          58,
+          15,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "uniforme": {
+        "concursos": 204,
+        "mediaAcertos": 9.07843137254902,
+        "distribuicaoAcertos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          19,
+          46,
+          59,
+          50,
+          23,
+          3,
+          1,
+          0,
+          0
+        ]
+      },
+      "comparacaoAcertos": {
+        "media": -0.03431372549019608,
+        "erroPadrao": 0.11192318388143128,
+        "intervalo95Aproximado": {
+          "inferior": -0.2536831658978014,
+          "superior": 0.18505571491740924
+        },
+        "metodo": "Diferença pareada de acertos (campeão congelado menos uniforme), por concurso; aproximação normal."
+      },
+      "base": {
+        "concursos": 3833,
+        "primeiroConcurso": 1,
+        "ultimoConcurso": 3833,
+        "primeiraData": "29/09/2003",
+        "ultimaData": "18/11/2026",
+        "concursosAusentes": 0,
+        "lacunas": [],
+        "sha256": "a3d90b092990ae88043e3631ca7bbec6d86ce7ec1431761eac8c67e250152a7d"
+      }
+    },
+    "lotomania": {
+      "modelo": "pares_anterior",
+      "status": "concluido",
+      "primeiroConcursoNovo": 2856,
+      "ultimoConcursoNovo": 3001,
+      "campeao": {
+        "concursos": 146,
+        "mediaAcertos": 10.205479452054794,
+        "distribuicaoAcertos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          10,
+          20,
+          24,
+          20,
+          38,
+          12,
+          10,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "uniforme": {
+        "concursos": 146,
+        "mediaAcertos": 10.383561643835616,
+        "distribuicaoAcertos": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          7,
+          17,
+          21,
+          26,
+          32,
+          19,
+          9,
+          6,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparacaoAcertos": {
+        "media": -0.1780821917808219,
+        "erroPadrao": 0.22538162283103896,
+        "intervalo95Aproximado": {
+          "inferior": -0.6198301725296582,
+          "superior": 0.26366578896801446
+        },
+        "metodo": "Diferença pareada de acertos (campeão congelado menos uniforme), por concurso; aproximação normal."
+      },
+      "base": {
+        "concursos": 3001,
+        "primeiroConcurso": 1,
+        "ultimoConcurso": 3001,
+        "primeiraData": "02/10/1999",
+        "ultimaData": "18/11/2026",
+        "concursosAusentes": 0,
+        "lacunas": [],
+        "sha256": "d85d26a3a548c1530b37912147fdb21474ba026f39a34d010fa68be408322181"
+      }
+    },
+    "diadesorte": {
+      "modelo": "frequencia_historica",
+      "status": "concluido",
+      "primeiroConcursoNovo": 1141,
+      "ultimoConcursoNovo": 1351,
+      "campeao": {
+        "concursos": 211,
+        "mediaAcertos": 1.5687203791469195,
+        "distribuicaoAcertos": [
+          23,
+          87,
+          69,
+          23,
+          8,
+          1,
+          0,
+          0
+        ]
+      },
+      "uniforme": {
+        "concursos": 211,
+        "mediaAcertos": 1.6066350710900474,
+        "distribuicaoAcertos": [
+          29,
+          72,
+          67,
+          40,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "comparacaoAcertos": {
+        "media": -0.037914691943127965,
+        "erroPadrao": 0.09755492899936295,
+        "intervalo95Aproximado": {
+          "inferior": -0.22912235278187934,
+          "superior": 0.1532929688956234
+        },
+        "metodo": "Diferença pareada de acertos (campeão congelado menos uniforme), por concurso; aproximação normal."
+      },
+      "base": {
+        "concursos": 1351,
+        "primeiroConcurso": 1,
+        "ultimoConcurso": 1351,
+        "primeiraData": "19/05/2018",
+        "ultimaData": "18/11/2026",
+        "concursosAusentes": 0,
+        "lacunas": [],
+        "sha256": "734b9cfac027760060ef9a574c569228bb5943066a44f8bcb02b1e4ae0f37aad"
+      }
+    }
+  }
+}

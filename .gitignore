@@ -2,3 +2,14 @@ node_modules/
 *.txt.bak
 *.txt.*.tmp
 output/relatorio-*.json
+output/estrategias/
+pix-workflow/.env
+pix-workflow/state/
+pix-workflow/*.pem
+.android-sdk/
+.gradle-local/
+.tooling/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

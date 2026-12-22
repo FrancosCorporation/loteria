@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix local · Revisão e envio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">↗</span><span>Pix local</span></div>
+      <span id="mode" class="badge">Carregando</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">TRANSFERÊNCIA SOB DEMANDA</p>
+      <h1>Revise antes de enviar.</h1>
+      <p>Informe o valor, confira a chave e veja os dados do beneficiário cadastrado antes de autorizar o Pix.</p>
+    </section>
+
+    <ol class="steps" aria-label="Etapas do Pix">
+      <li class="active" id="step1"><b>1</b> Dados</li>
+      <li id="step2"><b>2</b> Revisão</li>
+      <li id="step3"><b>3</b> Resultado</li>
+    </ol>
+
+    <section class="panel" id="entry">
+      <div class="panel-heading">
+        <div><p class="eyebrow">ETAPA 1</p><h2>Dados do Pix</h2></div>
+        <span class="icon">01</span>
+      </div>
+      <form id="entry-form">
+        <label for="type">Tipo de chave</label>
+        <select id="type" name="type">
+          <option value="CPF">CPF</option>
+          <option value="CNPJ">CNPJ</option>
+          <option value="EMAIL">E-mail</option>
+          <option value="PHONE">Celular</option>
+          <option value="EVP">Chave aleatória</option>
+        </select>
+        <label for="key">Chave Pix</label>
+        <input id="key" name="key" autocomplete="off" spellcheck="false" required>
+        <p class="hint">Por segurança, só é aceita a chave fixa configurada no servidor.</p>
+        <label for="amount">Valor em reais</label>
+        <div class="money"><span>R$</span><input id="amount" name="amount" inputmode="decimal" placeholder="0,00" required></div>
+        <p class="hint" id="limits"></p>
+        <button type="submit" class="primary">Revisar Pix <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="review">
+      <div class="panel-heading">
+        <div><p class="eyebrow">ETAPA 2</p><h2>Confirme os dados</h2></div>
+        <span class="icon">02</span>
+      </div>
+      <div class="amount-display" id="review-amount"></div>
+      <dl class="details">
+        <div><dt>Destinatário cadastrado</dt><dd id="review-name"></dd></div>
+        <div><dt>Instituição cadastrada</dt><dd id="review-institution"></dd></div>
+        <div><dt>Chave Pix</dt><dd id="review-key"></dd></div>
+      </dl>
+      <div class="notice" id="notice"><strong id="notice-title">Atenção</strong><p id="notice-copy">Nome e instituição vêm do seu cadastro local. A API Payouts não confirmou a titularidade dessa chave. Confira esses dados no aplicativo do Mercado Pago antes de enviar.</p></div>
+      <label class="check"><input id="recipient-checked" type="checkbox"><span id="recipient-checked-copy">Conferi a chave e o nome do destinatário no aplicativo do Mercado Pago.</span></label>
+      <label for="confirmation" id="confirmation-label">Digite <strong>ENVIAR PIX</strong> para autorizar</label>
+      <input id="confirmation" autocomplete="off" spellcheck="false">
+      <div class="actions">
+        <button type="button" class="secondary" id="back">Voltar</button>
+        <button type="button" class="primary" id="send">Confirmar envio <span>→</span></button>
+      </div>
+      <p class="hint" id="expiry"></p>
+    </section>
+
+    <section class="panel hidden" id="result">
+      <div class="panel-heading">
+        <div><p class="eyebrow">ETAPA 3</p><h2>Resultado da operação</h2></div>
+        <span class="icon">03</span>
+      </div>
+      <div class="result-state" id="result-state"></div>
+      <p id="result-message"></p>
+      <dl class="details">
+        <div><dt>Destinatário</dt><dd id="result-name"></dd></div>
+        <div><dt>Valor</dt><dd id="result-amount"></dd></div>
+        <div><dt>Identificador local</dt><dd id="result-id"></dd></div>
+        <div><dt>ID no Mercado Pago</dt><dd id="result-payout"></dd></div>
+      </dl>
+      <button type="button" class="secondary" id="refresh">Atualizar status</button>
+      <button type="button" class="secondary" id="new">Preparar outro Pix</button>
+    </section>
+
+    <p id="error" class="error hidden" role="alert"></p>
+    <footer>Execução local em 127.0.0.1 · Credenciais guardadas no servidor</footer>
+  </main>
+</body>
+</html>

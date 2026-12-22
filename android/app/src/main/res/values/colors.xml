@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_700">#5B2A86</color>
+    <color name="purple_500">#7B4AA5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="app_background">#F7F5FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#2B2231</color>
+    <color name="text_secondary">#655D6C</color>
+    <color name="card_border">#E4DDE9</color>
+    <color name="megasena">#0B654B</color>
+    <color name="lotofacil">#A3135A</color>
+    <color name="lotomania">#963D00</color>
+    <color name="diadesorte">#77401D</color>
+</resources>

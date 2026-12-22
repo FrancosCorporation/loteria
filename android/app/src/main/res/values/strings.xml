@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gerador de jogos</string>
+    <string name="app_subtitle">Escolha a modalidade e veja seus três jogos</string>
+    <string name="lottery_label">Modalidade</string>
+    <string name="analyze">Gerar 3 jogos</string>
+    <string name="results_title">Seus jogos</string>
+    <string name="game_label">Jogo %1$d</string>
+    <string name="update_pending">Atualização automática ao abrir e a cada semana</string>
+    <string name="last_update">Última atualização concluída: %1$s</string>
+</resources>

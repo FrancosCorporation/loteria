@@ -10,3 +10,11 @@ npm-debug.log*
 .planning
 test
 output/relatorio-*.json
+**/.env
+**/.env.*
+**/*.pem
+pix-workflow/state
+.android-sdk
+.gradle-local
+.tooling
+android

@@ -43,7 +43,7 @@ Transições que atravessam lacunas são excluídas da contagem de repetições.
 
 Na base local da Lotofácil, foram 3.628 pares consecutivos, média de 8,97 repetidas e 89,08% dos pares com oito ou mais repetidas. O mínimo matemático é cinco, não oito. A taxa observada de reaparecimento entre dezenas presentes no anterior foi 59,79%; entre as ausentes no anterior, a taxa observada de aparecimento foi 60,31%. São descrições agregadas do passado, sem equivalência a probabilidades futuras por dezena.
 
-Essas medições aparecem no campo `padroesHistoricos`, versão metodológica 2 do relatório. São calculadas separadamente da avaliação cronológica e não alimentam os modelos retrospectivamente. As especificações dos modelos e os resultados de validação/teste anteriores permanecem os mesmos: não foi demonstrada vantagem preditiva. Não há geração, seleção ou exclusão de dezenas para apostas.
+Essas medições aparecem no campo `padroesHistoricos`, versão metodológica 2 do relatório. São calculadas separadamente da avaliação cronológica e não alimentam os modelos retrospectivamente. As especificações dos modelos e os resultados de validação/teste anteriores permanecem os mesmos: não foi demonstrada vantagem preditiva. O relatório original não gera combinações; o experimento separado de acertos está documentado em [Estratégias preditivas](docs/estrategias-preditivas.md).
 
 ## O que mudou no algoritmo
 
@@ -76,6 +76,24 @@ Na Lotofácil, Brier uniforme `0,24000000`, frequência histórica `0,23997046`.
 
 Resultados passados não tornam uma combinação mais provável em um sorteio justo. Repetir ajustes após observar o teste elimina sua independência: uma nova versão precisa ser avaliada em novos dados futuros. No Dia de Sorte, a análise cobre somente as sete dezenas; o Mês de Sorte não consta dos históricos locais e não entra na avaliação.
 
+## Comparação de 16 estratégias por acertos
+
+O módulo `lib/prediction.js` complementa o diagnóstico por Brier com jogos simples, média de acertos, distribuição de faixas e comparação pareada contra a referência uniforme. A seleção usa somente a validação cronológica; o teste fica reservado ao campeão e ao uniforme.
+
+```bash
+npm run avaliar -- --saida /tmp/opencode/loteria-estrategias
+```
+
+Os campeões congelados também foram avaliados em concursos oficiais posteriores coletados somente em cópias. **Nenhum confirmou vantagem sobre a referência**, e o ganho retrospectivo da Mega-Sena não se replicou. Consulte o protocolo, as tabelas e os comandos de confirmação em [docs/estrategias-preditivas.md](docs/estrategias-preditivas.md). As combinações seguintes são experimentais, sem garantia de prêmio ou retorno.
+
+## Aplicativo Android nativo
+
+O diretório `android/` contém o app **Gerador de jogos**, em Java com Views e sem WebView. Ao abrir e semanalmente, ele consulta a API oficial da Caixa para atualizar os quatro históricos no armazenamento privado. A geração continua funcionando offline com o último histórico válido; falhas de rede ou dados inválidos não substituem essa base, e os assets originais permanecem intactos.
+
+A tela apresenta a modalidade, a última atualização concluída, o botão **Gerar 3 jogos** e três cartões com bolas coloridas. As frequências do histórico são usadas como pesos somente nos bastidores; nenhuma análise, estatística ou confirmação é exibida. O app não registra nem executa apostas.
+
+O APK de teste instalável está em `android/LoteriaEstatistica-debug.apk` (Android 8.0 ou superior). Veja o hash, as instruções de instalação, os comandos de build e as limitações em [android/README.md](android/README.md).
+
 ## Atualizar os resultados
 
 ```bash
@@ -94,7 +112,7 @@ Linhas inválidas são ignoradas com avisos; duplicatas idênticas são consolid
 npm test
 ```
 
-37 testes cobrem combinatória, enumeração exaustiva de um universo pequeno, ausência de vazamento temporal, comparação pareada, validação do `00`, conflitos, preservação de backups, falhas de rede simuladas, execução da CLI e as novas medições históricas, incluindo lacunas e amostras pequenas. A suíte é offline. A CI executa os testes em Node 22 e 24.
+A suíte cobre combinatória, enumeração exaustiva de um universo pequeno, ausência de vazamento temporal, comparação pareada, as 16 estratégias e sua confirmação, validação do `00`, conflitos, preservação de backups, falhas de rede simuladas, execução da CLI e as medições históricas, incluindo lacunas e amostras pequenas. A suíte é offline. A CI executa os testes em Node 22 e 24.
 
 ## Docker
 
@@ -115,14 +133,18 @@ A imagem roda como usuário não-root `node` e pode gravar relatórios em `/app`
 - `lotofacil.js`: entrypoint suportado por `npm start`.
 - `lib/lotteries.js`: regras das modalidades.
 - `lib/history.js` e `lib/collector.js`: validação, integridade e coleta oficial.
-- `lib/statistics.js` e `lib/evaluation.js`: matemática e avaliação temporal.
+- `lib/statistics.js` e `lib/evaluation.js`: matemática e avaliação temporal por Brier.
+- `lib/prediction.js`: 16 estratégias e avaliação cronológica por acertos.
 - `lib/patterns.js`: repetição, ausência, frequências por períodos, pares e estrutura dos resultados.
 - `lib/report.js` e `lib/cli.js`: relatórios e interface de terminal.
+- `scripts/avaliar-estrategias.js` e `scripts/confirmar-campeoes.js`: experimento reproduzível e confirmação em cópias.
 - `test/`: testes offline.
 - `output/relatorio-*.json`: relatórios gerados, ignorados pelo Git.
 - `archive/`: experimentos antigos preservados, fora do fluxo suportado; podem exigir dependências próprias.
 
-Os históricos `.txt`, arquivos de análises antigas e `output/jogos.txt` são preservados como acervo. O programa atual produz relatórios estatísticos educacionais. Não implementa integração Pix, acesso à conta Caixa, geração de palpites ou registro de apostas.
+Os históricos `.txt`, arquivos de análises antigas e `output/jogos.txt` são preservados como acervo. O programa produz relatórios estatísticos educacionais e combinações experimentais reproduzíveis. Não implementa acesso à conta Caixa nem registro/execução de apostas.
+
+O protótipo separado de revisão e envio Pix local está em [pix-workflow/README.md](pix-workflow/README.md). Ele não faz parte da análise de loterias.
 
 ## Referências
 
