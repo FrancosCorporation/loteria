@@ -43,7 +43,7 @@ Transições que atravessam lacunas são excluídas da contagem de repetições.
 
 Na base local da Lotofácil, foram 3.628 pares consecutivos, média de 8,97 repetidas e 89,08% dos pares com oito ou mais repetidas. O mínimo matemático é cinco, não oito. A taxa observada de reaparecimento entre dezenas presentes no anterior foi 59,79%; entre as ausentes no anterior, a taxa observada de aparecimento foi 60,31%. São descrições agregadas do passado, sem equivalência a probabilidades futuras por dezena.
 
-Essas medições aparecem no campo `padroesHistoricos`, versão metodológica 2 do relatório. São calculadas separadamente da avaliação cronológica e não alimentam os modelos retrospectivamente. As especificações dos modelos e os resultados de validação/teste anteriores permanecem os mesmos: não foi demonstrada vantagem preditiva. O relatório original não gera combinações; o experimento separado de acertos está documentado em [Estratégias preditivas](docs/estrategias-preditivas.md).
+Essas medições aparecem no campo `padroesHistoricos`, versão metodológica 2 do relatório. São calculadas separadamente da avaliação cronológica e não alimentam os modelos retrospectivamente. As especificações dos modelos e os resultados de validação/teste anteriores permanecem os mesmos: não foi demonstrada vantagem preditiva. O relatório original não gera combinações; o experimento separado de acertos está documentado em [Estratégias preditivas](resumo.md).
 
 ## O que mudou no algoritmo
 
@@ -84,7 +84,7 @@ O módulo `lib/prediction.js` complementa o diagnóstico por Brier com jogos sim
 npm run avaliar -- --saida /tmp/opencode/loteria-estrategias
 ```
 
-Os campeões congelados também foram avaliados em concursos oficiais posteriores coletados somente em cópias. **Nenhum confirmou vantagem sobre a referência**, e o ganho retrospectivo da Mega-Sena não se replicou. Consulte o protocolo, as tabelas e os comandos de confirmação em [docs/estrategias-preditivas.md](docs/estrategias-preditivas.md). As combinações seguintes são experimentais, sem garantia de prêmio ou retorno.
+Os campeões congelados também foram avaliados em concursos oficiais posteriores coletados somente em cópias. **Nenhum confirmou vantagem sobre a referência**, e o ganho retrospectivo da Mega-Sena não se replicou. Consulte o protocolo, as tabelas e os comandos de confirmação em [resumo.md](resumo.md). As combinações seguintes são experimentais, sem garantia de prêmio ou retorno.
 
 ## Aplicativo Android nativo
 
