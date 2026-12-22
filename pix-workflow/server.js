@@ -117,7 +117,8 @@ function createApp(config, fetchImpl = fetch) {
 
   function save() {
     const snapshot = JSON.stringify([...operations.values()], null, 2);
-    saveQueue = saveQueue.then(async () => {
+    // Uma gravação que falhou não pode travar as próximas.
+    saveQueue = saveQueue.catch(() => {}).then(async () => {
       const dir = path.dirname(config.stateFile);
       await fsp.mkdir(dir, { recursive: true, mode: 0o700 });
       const temp = `${config.stateFile}.${randomUUID()}.tmp`;
@@ -344,7 +345,12 @@ function createApp(config, fetchImpl = fetch) {
           createdAt: new Date().toISOString()
         };
         operations.set(item.id, item);
-        await save();
+        try {
+          await save();
+        } catch {
+          operations.delete(item.id);
+          throw new Error('Não foi possível gravar o registro local. Nenhum Pix foi enviado.');
+        }
         if (config.mode === 'demo') {
           item.phase = 'simulated';
           item.message = 'Simulação concluída. Nenhum Pix foi enviado.';

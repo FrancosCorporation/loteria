@@ -24,7 +24,7 @@ O projeto executa análise estatística educacional de quatro históricos oficia
 
 - [x] Protótipo local com destinatário fixo, revisão explícita, confirmação humana, limites, prevenção de duplicidade e histórico local.
 - [x] Modo demo sem chamadas financeiras e modo sandbox com token de teste e identificação explícita de resultados não reais.
-- [x] 43 testes offline, incluindo assinatura/idempotência do modo live via provedor simulado; smoke HTTP do demo local.
+- [x] 59 testes offline, incluindo assinatura/idempotência do modo live via provedor simulado; smoke HTTP do demo local.
 - [ ] Sandbox real: tentativa de R$ 1,00 com `X-test-token: true` retornou HTTP 403 sem ID de payout; requer credencial de teste com permissão Payouts.
 - [ ] Produção segue condicionada à elegibilidade e configuração da conta Payouts, credenciais, chave pública registrada e confirmação do titular/instituição. Nenhuma transferência real foi feita.
 

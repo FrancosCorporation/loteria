@@ -73,3 +73,7 @@ Extraído dos documentos soltos do projeto; a origem está entre parênteses. Os
 - Confirmação independente — Lotomania: 146 novos concursos (2856–3001), campeão pares_anterior, média 10,2055, uniforme 10,3836, diferença −0,1781 [−0,6198; +0,2637]. (docs/estrategias-preditivas.md)
 - Confirmação independente — Dia de Sorte: 211 novos concursos (1141–1351), campeão frequencia_historica, média 1,5687, uniforme 1,6066, diferença −0,0379 [−0,2291; +0,1533]. (docs/estrategias-preditivas.md)
 - Combinações experimentais: Mega-Sena 10 11 34 38 46 56; Lotofácil 01 02 03 04 09 10 11 12 13 14 18 20 21 24 25; Dia de Sorte 04 07 10 11 17 20 24; Lotomania consulte as 50 dezenas em campeoes.json ou no aplicativo. (docs/estrategias-preditivas.md)
+
+## Revisão de 22/12/2026
+
+- Fluxo Pix: uma falha ao gravar o registro impedia todas as gravações seguintes até reiniciar. Corrigido; se o registro não grava, o Pix não é enviado. Teste novo falha no código antigo e passa no atual. Suíte: 59 de 59. Nenhuma transferência real foi feita.

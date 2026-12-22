@@ -224,3 +224,30 @@ test('falha de rede fica incerta e não repete o mesmo Pix', async t => {
   assert.equal(blocked.status, 400);
   assert.match(blocked.body.error, /Pix pendente ou incerto/);
 });
+
+test('uma falha de gravação não envia o Pix nem impede as gravações seguintes', async t => {
+  let calls = 0;
+  const app = await fixture(t, 'live', async () => {
+    calls++;
+    return new Response(JSON.stringify({ id: 'payout-1', transactions: [{ id: 'tx-1' }] }), { status: 200 });
+  });
+  const send = async () => {
+    const preview = await app.post('/api/preview', { type: 'EMAIL', key: 'maria@example.com', amount: '2,00' });
+    assert.equal(preview.status, 200, preview.body.error);
+    return app.post('/api/send', {
+      quoteId: preview.body.quoteId, recipientChecked: true, confirmation: 'ENVIAR PIX'
+    });
+  };
+  // Uma pasta no lugar do arquivo faz a gravação falhar.
+  await fs.mkdir(app.env.PIX_STATE_FILE);
+  const failed = await send();
+  assert.equal(failed.status, 400);
+  assert.match(failed.body.error, /Nenhum Pix foi enviado/);
+  assert.equal(calls, 0);
+  await fs.rmdir(app.env.PIX_STATE_FILE);
+  const sent = await send();
+  assert.equal(sent.body.phase, 'pending');
+  assert.equal(calls, 1);
+  const saved = JSON.parse(await fs.readFile(app.env.PIX_STATE_FILE, 'utf8'));
+  assert.deepEqual(saved.map(item => item.phase), ['pending']);
+});
