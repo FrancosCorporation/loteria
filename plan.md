@@ -1,5 +1,7 @@
 # Plano — loteria
 
+**Regra de limpeza:** ao terminar cada tarefa, apague o que você criou para testar ou gerar (temporários, bancos e volumes de teste, contêineres, imagens, builds, capturas, logs) e confira que saiu; reutilize o mesmo banco de teste; nunca apague o que não criou, dados reais, saves, entregas ou o que outra sessão esteja usando.
+
 ## Estado em 23/10/2026
 
 O projeto executa análise estatística educacional de quatro históricos oficiais, em Node.js 22+ e CommonJS, sem dependências externas. O entrypoint continua sendo `lotofacil.js`.
